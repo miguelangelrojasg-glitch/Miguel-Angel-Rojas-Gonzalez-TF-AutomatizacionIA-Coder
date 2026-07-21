@@ -1,0 +1,322 @@
+{
+  "name": "Gestión de errores - Clasificación de correos",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "61b2c795-49ee-43c6-b961-d5771a5581a3",
+      "name": "01 - Capturar error del workflow"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "34a89e37-b0e8-4760-beda-bcd1b7537843",
+              "name": "fecha_error",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "ec87df62-73ad-404c-b3af-0b193b451435",
+              "name": "workflow_nombre",
+              "value": "={{ $json.workflow?.name ?? 'Workflow no identificado' }}",
+              "type": "string"
+            },
+            {
+              "id": "141503d0-3211-422c-a1d7-2a3c01733c86",
+              "name": "workflow_id",
+              "value": "={{ $json.workflow?.id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fc13fb53-5a0d-449c-8672-fbd74afd8ca6",
+              "name": "execution_id",
+              "value": "={{ $json.execution?.id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "90a187b2-acde-4df6-8583-5a96ca0eec64",
+              "name": "execution_url",
+              "value": "={{ $json.execution?.url ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "caa2fe61-e3a6-45d5-ae95-489af3151b1e",
+              "name": "nodo_error",
+              "value": "={{ $json.execution?.lastNodeExecuted ?? 'Nodo no identificado' }}",
+              "type": "string"
+            },
+            {
+              "id": "41d55fe5-3f0b-4167-8651-e14e473fcc1d",
+              "name": "mensaje_error",
+              "value": "={{ $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'Error sin descripción' }}",
+              "type": "string"
+            },
+            {
+              "id": "966aae8c-0449-41d4-8c85-a82dd5614c80",
+              "name": "descripcion_error",
+              "value": "={{ $json.execution?.error?.description ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f4632130-776f-46db-9099-84b3a79b6d2f",
+              "name": "modo_ejecucion",
+              "value": "={{ $json.execution?.mode ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3420592-a6d2-4eb8-9f91-5909d2aed6fa",
+              "name": "estado_error",
+              "value": "PENDIENTE_REVISION",
+              "type": "string"
+            },
+            {
+              "id": "fe394faa-8dd0-42dc-a311-c312dd1e14c2",
+              "name": "origen",
+              "value": "ERROR_WORKFLOW",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "71aacb62-e0e5-494c-b6f0-fc34e82c15e2",
+      "name": "02 - Preparar datos del error"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1LObL44ZWZn9DPni4iVP_SONag0YL185K--m56nsZbt0",
+          "mode": "list",
+          "cachedResultName": "Registro Workflow Correos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LObL44ZWZn9DPni4iVP_SONag0YL185K--m56nsZbt0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1968142290,
+          "mode": "list",
+          "cachedResultName": "Errores",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LObL44ZWZn9DPni4iVP_SONag0YL185K--m56nsZbt0/edit#gid=1968142290"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha_error": "={{ $json.fecha_error }}",
+            "workflow_nombre": "={{ $json.workflow_nombre }}",
+            "workflow_id": "={{ $json.workflow_id }}",
+            "execution_id": "={{ $json.execution_id }}",
+            "execution_url": "={{ $json.execution_url }}",
+            "nodo_error": "={{ $json.nodo_error }}",
+            "mensaje_error": "={{ $json.mensaje_error }}",
+            "descripcion_error": "={{ $json.descripcion_error }}",
+            "modo_ejecucion": "={{ $json.modo_ejecucion }}",
+            "estado_error": "={{ $json.estado_error }}",
+            "origen": "={{ $json.origen }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha_error",
+              "displayName": "fecha_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_nombre",
+              "displayName": "workflow_nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_id",
+              "displayName": "workflow_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_url",
+              "displayName": "execution_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nodo_error",
+              "displayName": "nodo_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensaje_error",
+              "displayName": "mensaje_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion_error",
+              "displayName": "descripcion_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "modo_ejecucion",
+              "displayName": "modo_ejecucion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado_error",
+              "displayName": "estado_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "dc79baeb-0f4b-42b3-92a2-7b934ddf536e",
+      "name": "03 - Registrar error",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3mOzaQsoLOyESAx9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "miguelangel.rojasg@gmail.com",
+        "subject": "configurado",
+        "emailType": "text",
+        "message": "=Se produjo un error técnico en el workflow de clasificación de correos.  Workflow: {{ $json.workflow_nombre }} ID del workflow: {{ $json.workflow_id }} Ejecución: {{ $json.execution_id }} Nodo que falló: {{ $json.nodo_error }} Mensaje de error: {{ $json.mensaje_error }} Descripción: {{ $json.descripcion_error }} Modo de ejecución: {{ $json.modo_ejecucion }} Fecha: {{ $json.fecha_error }} Estado: {{ $json.estado_error }}  Enlace a la ejecución: {{ $json.execution_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        192
+      ],
+      "id": "20477079-3b49-4b66-ac4c-57caee5db6fa",
+      "name": "04 - Notificar error técnico",
+      "webhookId": "40c4eea3-9ce3-41df-b043-3b8230f96e65",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "b5uiUpqyVtjdpKs9",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "01 - Capturar error del workflow": {
+      "main": [
+        [
+          {
+            "node": "02 - Preparar datos del error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 - Preparar datos del error": {
+      "main": [
+        [
+          {
+            "node": "03 - Registrar error",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "04 - Notificar error técnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "1ec6b966-5aad-4520-b4a9-eafce19ba22f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a4d3a7db50222e7c9c3ea90dc8a59a348f9600339a6aed9d6eea0d45a6ab3620"
+  },
+  "nodeGroups": [],
+  "id": "lexiy52qjmdSRpUF",
+  "tags": []
+}
